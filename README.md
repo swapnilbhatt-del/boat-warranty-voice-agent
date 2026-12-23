@@ -63,4 +63,4 @@ Chat tests: 13 of 13 required and 10 of 11 extra cases pass in chat. The 11th, i
 - The agent sometimes drops a repeated zero when it reads a number back. This happened once in the last test 13 reruns. The caller is asked to confirm, but may not notice.
 - Background speech can be picked up as the caller. In the 12:46 call this made the agent ask for the pickup time again and again.
 - Two of the last four web calls had broken audio or trouble connecting. The cause is not known. It may be the caller's Bluetooth earbuds or network.
-- English only. Hindi was built and tried, but a call failed when the language switched. It is planned for the pilot. [Hear 52 seconds of the Hindi trial call](https://warranty-voice-agent-demo.vercel.app/call-hindi-trial.mp3).
+- English only. Hindi was built and tried, but a call failed when the language switched. It is planned for the pilot. [Hear 54 seconds of the Hindi trial call](https://warranty-voice-agent-demo.vercel.app/call-hindi-trial.mp3).
