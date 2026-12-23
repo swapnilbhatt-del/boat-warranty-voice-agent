@@ -5,7 +5,7 @@ reference/
 *.local
 class_key*
 DEFENCE.md
-PROMPT.md
+/PROMPT.md
 venv/
 __pycache__/
 deck_build/
