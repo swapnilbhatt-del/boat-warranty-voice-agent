@@ -4,80 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#14152b">
 <title>Warranty replacement voice agent: student demo</title>
 <style>
-:root{color-scheme:dark;--bg:#14152b;--panel:#1d1e40;--line:#2f3163;--ink:#f3f5ff;--soft:#b3b8da;--cyan:#35cfe6}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(900px 600px at 50% 38%,#1b2350 0,var(--bg) 70%);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-header{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between;padding:16px clamp(16px,3vw,40px);border-bottom:1px solid var(--line)}
-.brand{font-weight:650;font-size:18px}.brand b{color:var(--cyan)}
-.note{color:#ffd58a;font-size:14.5px}
-main{max-width:620px;margin:0 auto;padding:30px 16px 28px}
-.call{text-align:center}
-h1{font-size:clamp(26px,2.5vw,32px);line-height:1.2;margin:0 0 8px;text-wrap:balance}
-h2{font-size:20px;margin:30px 0 0;text-align:center}.script{margin-top:12px!important}
-.lead{color:var(--soft);margin:0 auto;max-width:44ch}
-.script{margin:26px 0 0;padding:0;list-style:none;background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.script li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 16px;align-items:baseline;padding:13px 18px}
-.script li+li{border-top:1px solid var(--line)}
-.script span{color:var(--soft)}.script .head span,.script .head b{color:var(--cyan);font-size:15px;font-weight:600}.script b{font-size:18px;font-weight:600}.num{letter-spacing:.04em;font-variant-numeric:tabular-nums}
-.stage{position:relative;height:350px;margin:22px 0 6px;display:grid;place-items:center}
-#wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ring{position:absolute;width:320px;height:320px;border-radius:50%;border:2px solid var(--cyan);box-shadow:inset 0 0 56px #22b8d688,0 0 34px #22b8d644;pointer-events:none}
-.live .ring{box-shadow:inset 0 0 80px #35cfe6cc,0 0 60px #35cfe688}
-bolna-widget{position:relative;top:-30px;--bw-bg:transparent;--bw-border:transparent;--bw-fg:#f3f5ff;--bw-muted:#c3c8e6}
-#status{font-size:19px;font-weight:600;margin:12px auto 0;max-width:34ch;min-height:2.9em;text-wrap:balance}
-footer{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,40px) 36px;color:var(--soft);font-size:14.5px;text-align:center}
-footer p{max-width:78ch;margin:0 auto}
-@media(max-width:480px){.stage{height:300px;margin-top:14px}.ring{width:280px;height:280px}.script li{padding:12px 14px}}
+:root{--ink:#16232b;--soft:#51626c;--line:#d9e2e5;--accent:#0b7a75;--bg:#f4f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 16px 56px}
+.note{background:#fff4d6;border:1px solid #ecd48a;border-radius:10px;padding:10px 14px;font-size:15px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:24px 0 8px}p{margin:0 0 14px}
+.call{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0;text-align:center}
+.call bolna-widget{display:block;margin:0 auto 12px}.small{font-size:14.5px;color:var(--soft);margin:8px 0 0}
+h2{font-size:19px;margin:26px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{width:42%;font-weight:600}
+.call{display:flex;flex-direction:column;align-items:center}
+@media(max-width:480px){.call{padding-left:6px;padding-right:6px}}
 </style>
 </head>
-<body>
-<header><div class="brand"><b>Riya</b> warranty voice agent</div><div class="note">Student project. Mock data. Not affiliated with boAt.</div></header>
-<main>
-<section class="call" id="call">
+<body><main>
+<div class="note">Student project. Mock data. Not affiliated with boAt.</div>
 <h1>Warranty replacement by voice</h1>
-<p class="lead">Talk to Riya, an AI agent, to get a faulty product replaced.</p>
-<div class="stage">
-<div class="ring"></div><canvas id="wave" aria-hidden="true"></canvas>
-<bolna-widget agent-id="2a3bf045-b463-4322-a9c6-d5dc13b9bbeb" public-key="pk_e9405f61aea0c878de2a0118db28e23e" variant="card" theme="dark" color="#0c8198" heading="Talk to Riya" subheading="Warranty help in English"></bolna-widget>
+<p>Talk to Riya, an AI agent. Riya checks who you are, checks the warranty, and books a free replacement pickup.</p>
+<div class="call">
+<bolna-widget agent-id="2a3bf045-b463-4322-a9c6-d5dc13b9bbeb" public-key="pk_e9405f61aea0c878de2a0118db28e23e" variant="card" heading="Talk to Riya" subheading="Warranty help in English"></bolna-widget>
 <script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
+<p id="status" class="small" role="status">Press the button and allow the microphone. Headphones work best.</p>
 </div>
-<p id="status" role="status">Press the button and allow the microphone.</p>
-</section>
-<section>
-<h2>Follow this script</h2>
-<ol class="script">
-<li class="head"><span>Riya asks</span><b>You say</b></li>
-<li><span>Your mobile number</span><b class="num">9200000301</b></li>
-<li><span>Your pincode</span><b class="num">560102</b></li>
-<li><span>Are both numbers right?</span><b>Yes</b></li>
-<li><span>What is wrong?</span><b>My Airdopes have no sound</b></li>
-<li><span>When should we pick it up?</span><b>24 December, morning</b></li>
-<li><span>Shall I book this?</span><b>Yes, book it</b></li>
-</ol>
-</section>
+<h2>Try the main path</h2>
+<table>
+<tr><th>Mobile number</th><td>9200000301</td></tr>
+<tr><th>Pincode</th><td>560102</td></tr>
+<tr><th>Say</th><td>My Airdopes have no sound.</td></tr>
+<tr><th>Pick</th><td>24 December, morning. Then say yes to book.</td></tr>
+</table>
+<p class="small">These are test records, not real people. Calls are recorded for grading, so please do not share personal details. If you ask for a person, the agent gives a ticket number and a callback time, then ends the call.</p>
 </main>
-<footer><p>These are test records, not real people. Calls are recorded for grading, so please do not share personal details. If you ask for a person, the agent gives a ticket number and a callback time, then ends the call.</p></footer>
 <script>
-const w=document.querySelector("bolna-widget"),s=document.getElementById("status"),box=document.getElementById("call");
-w.addEventListener("call-start",()=>{box.classList.add("live");s.textContent="Connected. Riya is speaking first."});
-w.addEventListener("call-end",()=>{box.classList.remove("live");s.textContent="Call ended. Press the button to call again."});
-w.addEventListener("error",e=>{box.classList.remove("live");s.textContent=/perm|mic|media/i.test(e.detail.code)?"The microphone is blocked. Allow it in your browser settings, then try again.":"The call could not start. Please wait a minute and try again."});
-// Decorative wave, drawn once. Nothing animates during a call.
-const c=document.getElementById("wave"),g=c.getContext("2d");
-const ph=0;
-const dots=Array.from({length:460},()=>[Math.random(),Math.random()*2-1,Math.random()<.5]);
-function draw(){
-const W=c.clientWidth,H=c.clientHeight,d=Math.min(devicePixelRatio||1,2);
-if(c.width!==Math.round(W*d)||c.height!==Math.round(H*d)){c.width=Math.round(W*d);c.height=Math.round(H*d)}
-g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
-const span=Math.min(W,520),x0=(W-span)/2,amp=15;
-for(const [u,v,k] of dots){
-const x=x0+u*span,e=Math.sin(Math.PI*u),y=H*.83+Math.sin(u*9+ph+(k?1.4:0))*amp*e+v*12*e;
-g.globalAlpha=.25+.6*e;g.fillStyle=k?"#e06be0":"#35cfe6";g.fillRect(x,y,1.8,1.8)}
-}
-draw();addEventListener("resize",draw);
+const w=document.querySelector("bolna-widget"),s=document.getElementById("status");
+if(w){w.addEventListener("call-start",()=>s.textContent="Connected. Riya is speaking.");
+w.addEventListener("call-end",()=>s.textContent="Call ended. Press the button to call again.");
+w.addEventListener("error",e=>s.textContent=/perm|mic|media/i.test(e.detail.code)?"The microphone is blocked. Allow it in your browser settings, then try again.":"The call could not start. Please wait a minute and try again.");}
+else s.textContent="The call button is being set up. Please check back shortly.";
 </script>
 </body></html>
