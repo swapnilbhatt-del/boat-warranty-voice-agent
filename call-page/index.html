@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Warranty replacement voice agent: student demo</title>
+<style>
+:root{--ink:#16232b;--soft:#51626c;--line:#d9e2e5;--accent:#0b7a75;--bg:#f4f7f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 16px 56px}
+.note{background:#fff4d6;border:1px solid #ecd48a;border-radius:10px;padding:10px 14px;font-size:15px}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:24px 0 8px}p{margin:0 0 14px}
+.call{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:22px 0;text-align:center}
+.call bolna-widget{display:block;margin:0 auto 12px}.small{font-size:14.5px;color:var(--soft);margin:8px 0 0}
+h2{font-size:19px;margin:26px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
+td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{width:42%;font-weight:600}
+</style>
+</head>
+<body><main>
+<div class="note">Student project. Mock data. Not affiliated with boAt.</div>
+<h1>Warranty replacement by voice</h1>
+<p>Talk to Riya, an AI agent. Riya checks who you are, checks the warranty, and books a free replacement pickup.</p>
+<div class="call">
+<!--WIDGET-->
+<p id="status" class="small" role="status">Press the button and allow the microphone. Headphones work best.</p>
+</div>
+<h2>Try the main path</h2>
+<table>
+<tr><th>Mobile number</th><td>9200000301</td></tr>
+<tr><th>Pincode</th><td>560102</td></tr>
+<tr><th>Say</th><td>My Airdopes have no sound.</td></tr>
+<tr><th>Pick</th><td>24 December, morning. Then say yes to book.</td></tr>
+</table>
+<p class="small">These are test records, not real people. Calls are recorded for grading, so please do not share personal details. The transfer to a person may not connect on a web call. The agent then gives a ticket number and a callback time.</p>
+</main>
+<script>
+const w=document.querySelector("bolna-widget"),s=document.getElementById("status");
+if(w){w.addEventListener("call-start",()=>s.textContent="Connected. Riya is speaking.");
+w.addEventListener("call-end",()=>s.textContent="Call ended. Press the button to call again.");
+w.addEventListener("error",e=>s.textContent=/perm|mic|media/i.test(e.detail.code)?"The microphone is blocked. Allow it in your browser settings, then try again.":"The call could not start. Please wait a minute and try again.");}
+else s.textContent="The call button is being set up. Please check back shortly.";
+</script>
+</body></html>

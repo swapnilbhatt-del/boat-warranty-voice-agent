@@ -1,0 +1,14 @@
+reference/
+.env*
+*.local.*
+.DS_Store
+*.local
+class_key*
+DEFENCE.md
+PROMPT.md
+venv/
+__pycache__/
+deck_build/
+recordings/
+.vercel
+build_eval.py
