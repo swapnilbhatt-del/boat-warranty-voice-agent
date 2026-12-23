@@ -20,3 +20,5 @@
 | 12:58 | No failure. Web call dc6314a8 on the final settings: no cut-off, slow lookup called once, ended the call itself. Median 0.57 s, worst 1.17 s over 7 replies. | None needed |
 | 13:04 | Test 13 failed on a full rerun: after two server errors the agent said "please try again in a minute" and offered no ticket. | Prompt: always end that reply by offering a ticket. 5 of 5 reruns passed |
 | 13:06 | One test 13 rerun read a number back with a zero missing (9 digits instead of 10). It did not happen in the other reruns. | Not fixed. Named as a known limit |
+| 13:17 | Web call e3ea0e67: the caller heard broken audio on a restyled call page. | Went back to the original page. Cause not proven: a later call at 13:23 also had trouble connecting |
+| 13:27 | No failure. Web call 8f866f33: the caller interrupted the pickup list and Riya stopped mid-sentence and took the new slot. | None needed. Test 16 now passes |
