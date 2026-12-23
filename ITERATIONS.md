@@ -11,5 +11,5 @@
 | 11:04 | Test 14: Gemma offered Friday 25 December, which the API never returned. | Model changed to gpt-6-luna. Prompt: never name a day before the slots tool returns |
 | 11:05 | The new model read the number back as "920, 000, 301", which drops a digit. | Prompt: read every digit one at a time, never group |
 | 11:28 | An arrived-damaged run raised the ticket but never tried the transfer. The requirement also changed to ending the call. The prompt skipped the summary check on page 18 of the case. | Transfer Call removed. New handoff ending, new hangup prompt, summary confirmed before every ticket |
-| 11:39 | Web call 16df3723: the caller paused while saying the number, and the agent cut in and asked four times. It verified on the fifth try. | Open. Options are a longer end-of-speech wait or a prompt change |
+| 11:39 | Web call 16df3723: the caller paused while saying the number, and the agent cut in and asked four times. It verified on the fifth try. | End-of-speech wait raised from 250 to 700 ms at 12:00. Voice rerun needed |
 | 11:44 | Web call 8ad0f97b: after "I'll end this call now" the agent stayed on the line until the caller spoke again, 28 seconds later. | Prompt: the agent calls end_call itself right after the ticket, then says the full message. Works in chat, voice rerun needed |

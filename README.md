@@ -33,7 +33,7 @@ flowchart LR
 
 ## Results
 
-Web calls so far: 3. One completed a booking (test 1). From final transcript to first audio over 25 replies: median 0.62 s, worst 2.02 s. This leaves out the end-of-speech wait and the network, so callers wait longer.
+Web calls so far: 3. One completed a booking (test 1). From final transcript to first audio over 25 replies: median 0.62 s, worst 2.02 s. This leaves out the end-of-speech wait and the network, so callers wait longer. These calls were made before the wait was raised to 700 ms.
 
 Chat tests: 13 of 13 required and 10 of 11 extra cases pass. Test 11 is judged against the changed rule: end the call, no transfer. Tool logs were checked for 19 of these 23; the other 4 were judged from the transcript. After the handoff change, the handoff cases and tests 1, 5, 8 and 10 were rerun; the other results are from just before it. Voice calls have not been run yet. See `test_log.csv`.
 
@@ -43,4 +43,4 @@ Chat tests: 13 of 13 required and 10 of 11 extra cases pass. Test 11 is judged a
 - There is no live transfer. The case PDF lists Transfer Call after the ticket. The requirement was later changed to ending the call, so the agent raises the ticket, reads its number and callback time, and ends the call.
 - The callback time comes from the sandbox ticket. It is mock data, so nobody really calls back.
 - The agent ends the call itself with Bolna's `end_call`. This works in chat after a ticket, but a voice rerun is still needed. If it misses, the 20-second silence limit ends the call.
-- Callers who pause while saying their number can be cut off. In one web call it took five tries.
+- Callers who pause while saying their number can be cut off. In one web call it took five tries. The end-of-speech wait is now 700 ms, up from 250 ms, and this still needs a voice rerun.
