@@ -10,3 +10,4 @@
 | 11:03 | Test 5: asked "did they get wet recently?" instead of checking the warranty. | Prompt: water damage counts at any time. Model changed |
 | 11:04 | Test 14: Gemma offered Friday 25 December, which the API never returned. | Model changed to gpt-6-luna. Prompt: never name a day before the slots tool returns |
 | 11:05 | The new model read the number back as "920, 000, 301", which drops a digit. | Prompt: read every digit one at a time, never group |
+| 11:28 | An arrived-damaged run raised the ticket but never tried the transfer. The requirement also changed to ending the call. The prompt skipped the summary check on page 18 of the case. | Transfer Call removed. New handoff ending, new hangup prompt, summary confirmed before every ticket |

@@ -6,7 +6,7 @@
 - **Empty order_id:** `raise_ticket` accepts an empty string and returns a ticket. Checked with curl.
 - **No GPT-4.1 mini:** Bolna's changelog says it stops working on 31 December 2026.
 - **No Telegram or notify step:** the exam team confirmed it is not needed.
-- **Transfer number:** a real test phone stands in for the human desk. It is set only in Bolna and written here as +91XXXXXXXXXX.
+- **No live transfer:** the case PDF asks for Transfer Call after the ticket. The requirement was later changed to ending the call, so I removed the Transfer Call tool and its number. The agent raises the ticket, reads the number twice, gives the callback time from the ticket and ends the call. If no ticket could be raised, it says that no callback is arranged.
 - **Business case inputs:** boAt's call volume is not public. I use 1%, 2% and 4% of FY25 units a year as labelled estimates.
 - **Call page:** a plain student page with no boAt logo, so nobody mistakes it for an official site.
 - **Agent created by duplication:** I duplicated my practice agent to keep working telephony and engine defaults, then replaced its prompt, voice, tools and messages. The practice agent itself was not changed.
@@ -14,4 +14,4 @@
 - **Temperature:** `gpt-6-luna` accepts only temperature 1, so the prompt and tool results carry the control. Verbosity and reasoning effort are set to low.
 - **Voice and speech:** Deepgram nova-3 with product keywords, and ElevenLabs Turbo v2.5 with an Indian English voice.
 - **Engine:** endpointing 250 ms, linear delay 450 ms, silence hangup 20 s so a 4.8 s tool call never ends the call, call limit 7 minutes, noise cancellation 85.
-- **Hangup prompt:** Bolna's default ends the call on "thank you". Mine needs a clear goodbye and no pending booking, ticket or transfer.
+- **Hangup prompt:** Bolna's default ends the call on "thank you". Mine needs a clear goodbye and no pending booking or ticket, or the handoff line "I'll end this call now".
