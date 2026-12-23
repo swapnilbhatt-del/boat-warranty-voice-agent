@@ -15,3 +15,6 @@
 - **Voice and speech:** Deepgram nova-3 with product keywords, and ElevenLabs Turbo v2.5 with an Indian English voice.
 - **Engine:** endpointing 700 ms (raised from 250 ms after a caller who paused mid-number was cut off; it adds up to 0.45 s to each reply), linear delay 450 ms, silence hangup 20 s so a 4.8 s tool call never ends the call, call limit 7 minutes, noise cancellation 85.
 - **Hangup prompt:** Bolna's default ends the call on "thank you". Mine needs a clear goodbye and no pending booking or ticket, or the handoff line "I'll end this call now".
+- **English only, Hindi kept for the pilot:** I built Hindi as version 2 and made it live for about 14 minutes. All 7 chats passed and one web call finished correctly, but another ended with a transcription error when the caller moved between languages. A dropped call is worse than no Hindi, so I restored English version 1. For the pilot, the plan is one language per call.
+- **How versions are tested:** Bolna's chat runs the live version, even when it is opened while editing another version. A new version has to be made live before chat tests count, so I check the version label in the call history.
+- **Ending a normal call:** the agent now calls `end_call` itself when the caller says no, thanks or goodbye. Before this it could say goodbye and stay on the line. This works in chat; voice rerun pending.

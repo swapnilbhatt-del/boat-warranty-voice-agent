@@ -35,7 +35,7 @@ flowchart LR
 
 Web calls so far: 3. One completed a booking (test 1). From final transcript to first audio over 25 replies: median 0.62 s, worst 2.02 s. This leaves out the end-of-speech wait and the network, so callers wait longer. These calls were made before the wait was raised to 700 ms.
 
-Chat tests: 13 of 13 required and 10 of 11 extra cases pass. Test 11 is judged against the changed rule: end the call, no transfer. Tool logs were checked for 19 of these 23; the other 4 were judged from the transcript. After the handoff change, the handoff cases and tests 1, 5, 8 and 10 were rerun; the other results are from just before it. Voice calls have not been run yet. See `test_log.csv`.
+Chat tests: 13 of 13 required and 10 of 11 extra cases pass. Test 11 is judged against the changed rule: end the call, no transfer. Tool logs were checked for 19 of these 23; the other 4 were judged from the transcript. All 13 required tests were rerun in chat after the last prompt change at 12:44 and passed again. See `test_log.csv`.
 
 ## Known limits
 
