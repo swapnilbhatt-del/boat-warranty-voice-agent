@@ -15,6 +15,8 @@ h1{font-size:clamp(26px,6vw,36px);line-height:1.2;margin:24px 0 8px}p{margin:0 0
 .call bolna-widget{display:block;margin:0 auto 12px}.small{font-size:14.5px;color:var(--soft);margin:8px 0 0}
 h2{font-size:19px;margin:26px 0 8px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line)}
 td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{width:42%;font-weight:600}
+.call{display:flex;flex-direction:column;align-items:center}
+@media(max-width:480px){.call{padding-left:6px;padding-right:6px}}
 </style>
 </head>
 <body><main>
@@ -22,7 +24,8 @@ td,th{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vert
 <h1>Warranty replacement by voice</h1>
 <p>Talk to Riya, an AI agent. Riya checks who you are, checks the warranty, and books a free replacement pickup.</p>
 <div class="call">
-<!--WIDGET-->
+<bolna-widget agent-id="2a3bf045-b463-4322-a9c6-d5dc13b9bbeb" public-key="pk_e9405f61aea0c878de2a0118db28e23e" variant="card" heading="Talk to Riya" subheading="Warranty help in English"></bolna-widget>
+<script src="https://cdn.jsdelivr.net/gh/bolna-ai/web-call@v3.2.0/dist/bolna-widget.min.js" async></script>
 <p id="status" class="small" role="status">Press the button and allow the microphone. Headphones work best.</p>
 </div>
 <h2>Try the main path</h2>
