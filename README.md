@@ -33,14 +33,29 @@ flowchart LR
 
 ## Results
 
-Web calls so far: 3. One completed a booking (test 1). From final transcript to first audio over 25 replies: median 0.62 s, worst 2.02 s. This leaves out the end-of-speech wait and the network, so callers wait longer. These calls were made before the wait was raised to 700 ms.
+Web voice calls: 7 connected, 4 pass and 3 fail. One more attempt never connected.
 
-Chat tests: 13 of 13 required and 10 of 11 extra cases pass. Test 11 is judged against the changed rule: end the call, no transfer. Tool logs were checked for 19 of these 23; the other 4 were judged from the transcript. All 13 required tests were rerun in chat after the last prompt change at 12:44 and passed again. See `test_log.csv`.
+| Time | Execution | Version | Result |
+|---|---|---|---|
+| 11:39 | 16df3723 | English, 250 ms wait | Fail: cut in while the caller said the number, verified on the fifth try |
+| 11:41 | 1d330409 | English, 250 ms wait | Pass: booked once after a clear yes (test 1) |
+| 11:44 | 8ad0f97b | English, 250 ms wait | Fail: right ticket, but did not end the call by itself |
+| 12:33 | cd23adde | Hindi trial | Pass: right ticket, ended the call itself |
+| 12:36 | 3e3c8b6c | Hindi trial | Fail: transcription error when the language switched |
+| 12:46 | 494a6103 | English, 700 ms wait | Pass: "let me think" did not book, then booked once after yes and ended the call. It was slow and repeated itself |
+| 12:58 | dc6314a8 | English, final settings | Pass: number with no cut-off, slow lookup called once, ended the call itself |
+
+Latency from final transcript to first audio: final settings, median 0.57 s and worst 1.17 s over 7 replies. The 12:46 call: median 0.92 s and worst 2.73 s over 19 replies. The first three calls: median 0.62 s and worst 2.02 s over 25 replies. This leaves out the end-of-speech wait (now 500 ms) and the network, so callers wait longer.
+
+Chat tests: 13 of 13 required and 10 of 11 extra cases pass. Test 11 is judged against the changed rule: end the call, no transfer. Tool logs were checked for 19 of these 23; the other 4 were judged from the transcript. All 13 required tests were rerun in chat on the final settings from 13:01. Tests 1 to 9, 11 and 12 (by voice at 12:58) passed. Test 10 passed at 12:55. Test 13 failed once, was fixed at 13:06 and then passed 5 of 5 reruns. See `test_log.csv`.
 
 ## Known limits
 
 - The data is mock data from the Mesa Sandbox API.
 - There is no live transfer. The case PDF lists Transfer Call after the ticket. The requirement was later changed to ending the call, so the agent raises the ticket, reads its number and callback time, and ends the call.
 - The callback time comes from the sandbox ticket. It is mock data, so nobody really calls back.
-- The agent ends the call itself with Bolna's `end_call`. This works in chat after a ticket, but a voice rerun is still needed. If it misses, the 20-second silence limit ends the call.
-- Callers who pause while saying their number can be cut off. In one web call it took five tries. The end-of-speech wait is now 700 ms, up from 250 ms, and this still needs a voice rerun.
+- The agent ends the call itself with Bolna's `end_call`. This worked in the last two English web calls. The English ticket ending is proven in chat only; by voice it was proven in the Hindi trial. While she says her last line, callers cannot interrupt. If `end_call` misses, the 20-second silence limit ends the call.
+- Callers who pause while saying their number can be cut off. At 250 ms it took five tries. The wait is now 500 ms: one web call had no cut-off, which is a small sample.
+- The agent sometimes drops a repeated zero when it reads a number back. This happened once in the last test 13 reruns. The caller is asked to confirm, but may not notice.
+- Background speech can be picked up as the caller. In the 12:46 call this made the agent ask for the pickup time again and again.
+- English only. Hindi was built and tried, but a call failed when the language switched. It is planned for the pilot.
