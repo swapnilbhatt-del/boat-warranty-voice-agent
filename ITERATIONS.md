@@ -4,3 +4,9 @@
 |---|---|---|
 | 10:39 | No failure. 27 API checks matched the case, including the 4.8 s slow record. | None needed |
 | 10:45 | `prompt.md` and `PROMPT.md` are the same file on macOS, so the agent prompt overwrote the build brief and was left out of the first commits. | Brief restored from the session log. Agent prompt moved to `agent/prompt.md` |
+| 11:00 | Test 4: the caller said "it does not charge" and the agent asked about the problem twice more. | Prompt: if the words fit one issue, go straight to the warranty check |
+| 11:00 | Test 13: the agent said "let me try one more time" and stopped. | Prompt: retry in the same turn, silently, then offer a ticket |
+| 11:01 | Test 22: after two wrong pincodes it asked a third time. | Prompt: after the second failure, offer a ticket |
+| 11:03 | Test 5: asked "did they get wet recently?" instead of checking the warranty. | Prompt: water damage counts at any time. Model changed |
+| 11:04 | Test 14: Gemma offered Friday 25 December, which the API never returned. | Model changed to gpt-6-luna. Prompt: never name a day before the slots tool returns |
+| 11:05 | The new model read the number back as "920, 000, 301", which drops a digit. | Prompt: read every digit one at a time, never group |

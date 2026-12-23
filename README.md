@@ -32,9 +32,9 @@ flowchart LR
 
 ## Results
 
-Tests have not been run yet. See `test_log.csv`.
+Chat tests: 13 of 13 required and 10 of 11 extra cases pass on the final setup. Tool logs were checked for 18 of these 23; the other 5 were judged from the transcript. Voice calls have not been run yet. See `test_log.csv`.
 
 ## Known limits
 
 - The data is mock data from the Mesa Sandbox API.
-- Transfer to a person has not been tested yet.
+- Transfer to a person is not proven yet. The agent calls it after the ticket, but Bolna does not connect transfers in text chat. In one arrived-damaged run the ticket was raised and no transfer call was seen.
