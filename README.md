@@ -24,7 +24,7 @@ flowchart LR
 
 ## Setup
 
-1. Create a Bolna agent and paste in `prompt.md`.
+1. Create a Bolna agent and paste in `agent/prompt.md`.
 2. Add each tool in `tools.json` as a custom function. Replace `<CLASS_KEY>` in Bolna only.
 3. Add the Transfer Call tool with your own number in +91 format.
 4. Set the temperature to 0.2 or lower and save.
